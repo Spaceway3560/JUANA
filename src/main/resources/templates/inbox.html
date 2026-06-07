@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inbox - JUANA</title>
+    <link rel="icon" th:href="@{/favicon.png}" type="image/png">
+    <link rel="stylesheet" th:href="@{/css/styles-modern.css}">
+    <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body>
+<div class="page-bg"></div>
+<main class="site-shell">
+    <header class="topbar">
+        <a th:href="@{/}" class="brand-lockup" aria-label="JUANA home">
+            <img th:src="@{/images/juana-logo.png}" alt="JUANA" class="brand-logo">
+            <div class="brand-copy">
+                <p class="brand-subtitle" th:text="|Inbox for ${currentStudent.fullName}|">Inbox</p>
+            </div>
+        </a>
+        <nav th:replace="~{fragments/app-nav :: signedInTabs('inbox', ${notificationCount})}"></nav>
+    </header>
+
+    <section class="chat-hero card">
+        <div>
+            <span class="eyebrow">Live messaging</span>
+            <h1 th:text="${selectedPeer != null ? 'Chat with ' + selectedPeer.fullName : 'Your conversations'}">Your conversations</h1>
+            <p class="lead small">
+                Pick a conversation, read the thread, and reply from the composer below. This view keeps the chat, not just a list of messages.
+            </p>
+        </div>
+        <div class="chat-hero-stats">
+            <article>
+                <strong th:text="${unreadCount}">0</strong>
+                <span>Unread messages</span>
+            </article>
+            <article>
+                <strong th:text="${#lists.size(conversations)}">0</strong>
+                <span>Conversations</span>
+            </article>
+            <article>
+                <strong th:text="${#lists.size(suggestions)}">0</strong>
+                <span>Suggested contacts</span>
+            </article>
+        </div>
+    </section>
+
+    <section class="chat-layout">
+        <aside class="chat-sidebar card">
+            <div class="section-heading">
+                <div>
+                    <h2>Chats</h2>
+                    <p class="section-subtitle">Most recent activity first.</p>
+                </div>
+                <a th:href="@{/students}" class="button button-secondary button-sm">New chat</a>
+            </div>
+
+            <div class="chat-list" th:if="${not #lists.isEmpty(conversations)}">
+                <a th:each="conversation : ${conversations}"
+                   th:href="@{/inbox(peerId=${conversation.peerId})}"
+                   class="chat-item"
+                   th:classappend="${selectedPeerId != null and selectedPeerId == conversation.peerId} ? ' active' : ''">
+                    <div class="chat-item-top">
+                        <strong th:text="${conversation.peerName}">Peer</strong>
+                        <span class="tag" th:if="${conversation.unreadCount > 0}" th:text="${conversation.unreadCount + ' new'}">0 new</span>
+                    </div>
+                    <p class="muted" th:text="${conversation.peerUniversity}">University</p>
+                    <p class="chat-snippet" th:text="${conversation.lastFromMe ? 'You: ' + conversation.preview : conversation.preview}">Preview</p>
+                    <div class="chat-item-meta">
+                        <span th:text="${conversation.lastMessageAt != null ? #temporals.format(conversation.lastMessageAt, 'dd MMM HH:mm') : ''}">Time</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="empty-state" th:if="${#lists.isEmpty(conversations)}">
+                <p>No conversations yet. Start one from the student directory or pick a suggested contact.</p>
+            </div>
+
+            <div class="chat-suggestions" th:if="${#lists.isEmpty(conversations)}">
+                <a th:each="student : ${suggestions}"
+                   th:href="@{/inbox(peerId=${student.id})}"
+                   class="contact-chip">
+                    <strong th:text="${student.fullName}">Name</strong>
+                    <span th:text="${student.university}">University</span>
+                </a>
+            </div>
+        </aside>
+
+        <section class="chat-pane card">
+            <div class="chat-head" th:if="${selectedPeer != null}">
+                <div>
+                    <span class="eyebrow">Active thread</span>
+                    <h2 th:text="${selectedPeer.fullName}">Selected student</h2>
+                    <p class="section-subtitle" th:text="|${selectedPeer.course} • ${selectedPeer.university}|">Course</p>
+                </div>
+                <a th:href="@{/messages/new(recipientId=${selectedPeer.id})}" class="button button-secondary">Open compose</a>
+            </div>
+
+            <div class="chat-head" th:if="${selectedPeer == null}">
+                <div>
+                    <span class="eyebrow">Choose a chat</span>
+                    <h2>No thread selected</h2>
+                    <p class="section-subtitle">Select a conversation from the left or start from the suggestions below.</p>
+                </div>
+            </div>
+
+            <div class="chat-thread" th:if="${selectedPeer != null}">
+                <article th:each="message : ${messages}"
+                         class="bubble"
+                         th:classappend="${message.senderId == currentStudent.id} ? ' bubble-me' : ' bubble-them'">
+                    <div class="bubble-meta">
+                        <strong th:text="${message.senderId == currentStudent.id ? 'You' : message.senderName}">Sender</strong>
+                        <span th:text="${#temporals.format(message.sentAt, 'dd MMM HH:mm')}">Time</span>
+                    </div>
+                    <p th:text="${message.body}">Message body</p>
+                </article>
+            </div>
+
+            <div class="empty-chat" th:if="${selectedPeer == null}">
+                <div class="empty-state">
+                    <p>Open a conversation to see the full chat thread here.</p>
+                </div>
+                <div class="chat-suggestions">
+                    <a th:each="student : ${suggestions}"
+                       th:href="@{/inbox(peerId=${student.id})}"
+                       class="contact-chip">
+                        <strong th:text="${student.fullName}">Name</strong>
+                        <span th:text="${student.course}">Course</span>
+                    </a>
+                </div>
+            </div>
+
+            <form th:if="${selectedPeer != null}" th:action="@{/messages}" method="post" class="chat-composer">
+                <input type="hidden" name="recipientId" th:value="${selectedPeer.id}">
+                <label class="composer-label">Write a message
+                    <textarea name="body" rows="4" placeholder="Type your reply and press send" required></textarea>
+                </label>
+                <div class="composer-actions">
+                    <p class="form-footnote">Messages are stored in the JUANA inbox and marked read when the thread is opened.</p>
+                    <button class="button button-primary" type="submit">Send message</button>
+                </div>
+            </form>
+
+            <div class="chat-composer disabled" th:if="${selectedPeer == null}">
+                <p class="form-footnote">No recipient selected yet. Pick a student from the left to start chatting.</p>
+            </div>
+        </section>
+    </section>
+</main>
+</body>
+</html>

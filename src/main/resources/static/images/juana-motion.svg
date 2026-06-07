@@ -1,0 +1,115 @@
+<svg width="1200" height="900" viewBox="0 0 1200 900" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">JUANA animated campus connection loop</title>
+  <desc id="desc">A looping motion graphic of student profiles connecting across campuses.</desc>
+  <defs>
+    <linearGradient id="bg" x1="168" y1="96" x2="1040" y2="792" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0F2233"/>
+      <stop offset="1" stop-color="#08131D"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="240" y1="216" x2="960" y2="720" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F04B98"/>
+      <stop offset="1" stop-color="#7439DB"/>
+    </linearGradient>
+    <linearGradient id="accent2" x1="240" y1="216" x2="960" y2="720" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6FE3A7"/>
+      <stop offset="1" stop-color="#67D7C4"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="18" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0.94  0 1 0 0 0.29  0 0 1 0 0.60  0 0 0 0.55 0" result="pinkGlow"/>
+      <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0.43  0 1 0 0 0.22  0 0 1 0 0.86  0 0 0 0.36 0" result="purpleGlow"/>
+      <feMerge>
+        <feMergeNode in="pinkGlow"/>
+        <feMergeNode in="purpleGlow"/>
+      </feMerge>
+    </filter>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000000" flood-opacity="0.28"/>
+    </filter>
+    <mask id="frameMask">
+      <rect width="1200" height="900" rx="44" fill="white"/>
+    </mask>
+  </defs>
+
+  <g mask="url(#frameMask)">
+    <rect width="1200" height="900" rx="44" fill="url(#bg)"/>
+    <circle cx="220" cy="190" r="160" fill="#F04B98" opacity="0.14">
+      <animate attributeName="r" values="150;176;150" dur="8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.10;0.18;0.10" dur="8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="980" cy="140" r="150" fill="#7439DB" opacity="0.16">
+      <animate attributeName="r" values="145;172;145" dur="9s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.10;0.18;0.10" dur="9s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="960" cy="730" r="180" fill="#6FE3A7" opacity="0.08">
+      <animate attributeName="r" values="165;194;165" dur="10s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.06;0.11;0.06" dur="10s" repeatCount="indefinite"/>
+    </circle>
+
+    <g opacity="0.22">
+      <path d="M120 180H1080" stroke="white" stroke-opacity="0.35" stroke-dasharray="4 18"/>
+      <path d="M120 360H1080" stroke="white" stroke-opacity="0.28" stroke-dasharray="4 18"/>
+      <path d="M120 540H1080" stroke="white" stroke-opacity="0.22" stroke-dasharray="4 18"/>
+      <path d="M120 720H1080" stroke="white" stroke-opacity="0.18" stroke-dasharray="4 18"/>
+    </g>
+
+    <g filter="url(#softShadow)">
+      <rect x="110" y="160" width="330" height="210" rx="30" fill="#0D1C29" fill-opacity="0.9" stroke="white" stroke-opacity="0.08"/>
+      <rect x="760" y="160" width="330" height="210" rx="30" fill="#0D1C29" fill-opacity="0.9" stroke="white" stroke-opacity="0.08"/>
+      <rect x="435" y="490" width="330" height="210" rx="30" fill="#0D1C29" fill-opacity="0.9" stroke="white" stroke-opacity="0.08"/>
+    </g>
+
+    <g filter="url(#glow)" opacity="0.95">
+      <path d="M435 265C525 245 600 245 685 265" stroke="url(#accent)" stroke-width="10" stroke-linecap="round" stroke-dasharray="24 20">
+        <animate attributeName="stroke-dashoffset" values="0;44" dur="2.6s" repeatCount="indefinite"/>
+      </path>
+      <path d="M435 575C525 555 600 555 685 575" stroke="url(#accent2)" stroke-width="10" stroke-linecap="round" stroke-dasharray="24 20">
+        <animate attributeName="stroke-dashoffset" values="0;44" dur="2.8s" repeatCount="indefinite"/>
+      </path>
+      <path d="M600 370C600 430 600 470 600 490" stroke="url(#accent)" stroke-width="10" stroke-linecap="round" stroke-dasharray="24 20">
+        <animate attributeName="stroke-dashoffset" values="0;44" dur="2.2s" repeatCount="indefinite"/>
+      </path>
+    </g>
+
+    <g filter="url(#softShadow)">
+      <g transform="translate(168 206)">
+        <rect x="0" y="0" width="88" height="88" rx="26" fill="url(#accent)"/>
+        <circle cx="44" cy="35" r="16" fill="#fff" fill-opacity="0.95"/>
+        <path d="M22 70C27 58 35 54 44 54C53 54 61 58 66 70" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+        <animateTransform attributeName="transform" type="translate" values="168 206;168 198;168 206" dur="3.4s" repeatCount="indefinite"/>
+      </g>
+      <g transform="translate(376 206)">
+        <rect x="0" y="0" width="88" height="88" rx="26" fill="#10273C" stroke="#F04B98" stroke-opacity="0.45"/>
+        <circle cx="44" cy="35" r="16" fill="#F04B98" fill-opacity="0.9"/>
+        <path d="M22 70C27 58 35 54 44 54C53 54 61 58 66 70" stroke="#F04B98" stroke-width="6" stroke-linecap="round"/>
+        <animateTransform attributeName="transform" type="translate" values="376 206;376 214;376 206" dur="3.8s" repeatCount="indefinite"/>
+      </g>
+      <g transform="translate(820 206)">
+        <rect x="0" y="0" width="88" height="88" rx="26" fill="url(#accent2)"/>
+        <circle cx="44" cy="35" r="16" fill="#08131D" fill-opacity="0.88"/>
+        <path d="M22 70C27 58 35 54 44 54C53 54 61 58 66 70" stroke="#08131D" stroke-width="6" stroke-linecap="round"/>
+        <animateTransform attributeName="transform" type="translate" values="820 206;820 198;820 206" dur="3.1s" repeatCount="indefinite"/>
+      </g>
+      <g transform="translate(518 536)">
+        <rect x="0" y="0" width="164" height="92" rx="28" fill="#10273C" stroke="#6FE3A7" stroke-opacity="0.45"/>
+        <circle cx="40" cy="38" r="16" fill="#6FE3A7" fill-opacity="0.9"/>
+        <circle cx="72" cy="38" r="16" fill="#67D7C4" fill-opacity="0.9"/>
+        <path d="M26 76C32 65 42 60 56 60C70 60 82 65 88 76" stroke="#6FE3A7" stroke-width="6" stroke-linecap="round"/>
+        <path d="M98 76C104 65 114 60 128 60C142 60 154 65 160 76" stroke="#67D7C4" stroke-width="6" stroke-linecap="round"/>
+        <animateTransform attributeName="transform" type="translate" values="518 536;518 526;518 536" dur="4.2s" repeatCount="indefinite"/>
+      </g>
+    </g>
+
+    <g opacity="0.95">
+      <circle cx="600" cy="260" r="16" fill="#F04B98">
+        <animate attributeName="r" values="14;19;14" dur="2.5s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="600" cy="600" r="16" fill="#6FE3A7">
+        <animate attributeName="r" values="14;19;14" dur="2.8s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="600" cy="435" r="20" fill="#7439DB">
+        <animate attributeName="r" values="18;24;18" dur="3.1s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+  </g>
+</svg>

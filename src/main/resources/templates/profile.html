@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - JUANA</title>
+    <link rel="icon" th:href="@{/favicon.png}" type="image/png">
+    <link rel="stylesheet" th:href="@{/css/styles-modern.css}">
+    <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body>
+<div class="page-bg"></div>
+<main class="site-shell narrow">
+    <header class="topbar">
+        <a th:href="@{/}" class="brand-lockup" aria-label="JUANA home">
+            <img th:src="@{/images/juana-logo.png}" alt="JUANA" class="brand-logo">
+            <div class="brand-copy">
+                <p class="brand-subtitle" th:text="|Edit profile for ${currentStudent.fullName}|">Profile</p>
+            </div>
+        </a>
+        <nav th:replace="~{fragments/app-nav :: signedInTabs('profile', ${notificationCount})}"></nav>
+    </header>
+
+    <section class="auth-grid">
+        <article class="card info-card">
+            <span class="eyebrow">Profile settings</span>
+            <h1>Keep your student profile current.</h1>
+            <p>Update your details so the right people can find and message you across campuses.</p>
+            <div class="stack">
+                <div class="panel-card panel-card-soft">
+                    <p class="panel-kicker">Why this matters</p>
+                    <p>Updated interests and bio improve match suggestions and make your profile more useful to others.</p>
+                </div>
+            </div>
+        </article>
+
+        <form class="card form-card" th:action="@{/profile}" method="post">
+            <div class="flash flash-success" th:if="${success}" th:text="${success}"></div>
+            <div class="flash flash-error" th:if="${error}" th:text="${error}"></div>
+            <label>Full name<input type="text" name="fullName" required th:value="${currentStudent.fullName}"></label>
+            <label>University<input type="text" name="university" required th:value="${currentStudent.university}"></label>
+            <label>Course<input type="text" name="course" required th:value="${currentStudent.course}"></label>
+            <label>Year of study<input type="text" name="yearOfStudy" required th:value="${currentStudent.yearOfStudy}"></label>
+            <label>Bio<textarea name="bio" rows="5" placeholder="Tell others what you're building or learning" th:text="${currentStudent.bio}"></textarea></label>
+            <label>Interests<input type="text" name="interestsCsv" placeholder="coding, design, startups" th:value="${interestsCsv}"></label>
+            <button class="button button-primary button-block" type="submit">Save changes</button>
+            <p class="form-footnote">Back to <a th:href="@{/dashboard}">dashboard</a></p>
+        </form>
+    </section>
+</main>
+</body>
+</html>

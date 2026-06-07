@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Message - JUANA</title>
+    <link rel="icon" th:href="@{/favicon.png}" type="image/png">
+    <link rel="stylesheet" th:href="@{/css/styles-modern.css}">
+    <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body>
+<div class="page-bg"></div>
+<main class="site-shell narrow">
+    <header class="topbar">
+        <a th:href="@{/}" class="brand-lockup" aria-label="JUANA home">
+            <img th:src="@{/images/juana-logo.png}" alt="JUANA" class="brand-logo">
+            <div class="brand-copy">
+                <p class="brand-subtitle" th:text="|Message from ${currentStudent.fullName}|">Message</p>
+            </div>
+        </a>
+        <nav class="nav-links">
+            <a th:href="@{/dashboard}">Dashboard</a>
+            <a th:href="@{/students}">Students</a>
+            <a th:href="@{/groups}">Groups</a>
+            <a th:href="@{/events}">Events</a>
+            <a th:href="@{/inbox}">Inbox</a>
+            <a th:href="@{/notifications}" class="nav-link-inline">
+                Notifications
+                <span class="nav-count" th:if="${notificationCount > 0}" th:text="${notificationCount}">0</span>
+            </a>
+            <a th:href="@{/profile}">Profile</a>
+            <form th:action="@{/logout}" method="post" class="inline-form">
+                <button type="submit" class="nav-pill">Logout</button>
+            </form>
+        </nav>
+    </header>
+
+    <section class="auth-grid single">
+        <form class="card form-card" th:action="@{/messages}" method="post">
+            <div class="flash flash-error" th:if="${error}" th:text="${error}"></div>
+            <div class="flash flash-success" th:if="${success}" th:text="${success}"></div>
+            <label>Recipient
+                <select name="recipientId" required>
+                    <option value="">Choose a student</option>
+                    <option th:each="recipient : ${recipients}"
+                            th:value="${recipient.id}"
+                            th:selected="${recipientId != null and recipientId == recipient.id}"
+                            th:text="|${recipient.fullName} - ${recipient.university}|">
+                    </option>
+                </select>
+            </label>
+            <label>Message<textarea name="body" rows="8" placeholder="Write something useful, direct, and specific" required></textarea></label>
+            <button class="button button-primary button-block" type="submit">Send message</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - JUANA</title>
+    <link rel="icon" th:href="@{/favicon.png}" type="image/png">
+    <link rel="stylesheet" th:href="@{/css/styles-modern.css}">
+    <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body class="home-page logged-in-home">
+<div class="page-bg"></div>
+<main class="site-shell">
+    <header class="topbar">
+        <a th:href="@{/}" class="brand-lockup" aria-label="JUANA home">
+            <img th:src="@{/images/juana-logo.png}" alt="JUANA" class="brand-logo">
+            <div class="brand-copy">
+                <p class="brand-subtitle" th:text="|Hello, ${currentStudent.fullName}|">Hello</p>
+            </div>
+        </a>
+        <nav th:replace="~{fragments/app-nav :: signedInTabs('dashboard', ${notificationCount})}"></nav>
+    </header>
+
+    <section class="hero compact">
+        <div>
+            <span class="eyebrow">Student dashboard</span>
+            <h1 th:text="${currentStudent.fullName}">Student</h1>
+            <p class="lead" th:text="${currentStudent.bio}">Bio</p>
+            <div class="hero-actions">
+                <a th:href="@{/students}" class="button button-primary">Browse students</a>
+                <a th:href="@{/profile}" class="button button-secondary">Edit profile</a>
+                <a th:href="@{/notifications}" class="button button-secondary">View notifications</a>
+            </div>
+        </div>
+        <aside class="summary-card">
+            <p><strong th:text="${currentStudent.university}">University</strong></p>
+            <p th:text="${currentStudent.course}">Course</p>
+            <p>Year <span th:text="${currentStudent.yearOfStudy}">1</span></p>
+            <p class="section-subtitle" th:text="|${unreadCount} unread messages • ${notificationCount} notifications|">0 unread</p>
+        </aside>
+    </section>
+
+    <section class="stat-grid">
+        <article class="stat-card">
+            <span>Total students</span>
+            <strong th:text="${totalStudents}">0</strong>
+        </article>
+        <article class="stat-card">
+            <span>Universities</span>
+            <strong th:text="${totalUniversities}">0</strong>
+        </article>
+        <article class="stat-card">
+            <span>Groups</span>
+            <strong th:text="${totalGroups}">0</strong>
+        </article>
+        <article class="stat-card">
+            <span>Events</span>
+            <strong th:text="${totalEvents}">0</strong>
+        </article>
+        <article class="stat-card">
+            <span>Messages sent</span>
+            <strong th:text="${totalMessages}">0</strong>
+        </article>
+    </section>
+
+    <section class="content-grid">
+        <article class="card">
+            <div class="section-heading">
+                <h2>Suggested matches</h2>
+                <a th:href="@{/matches}">See all</a>
+            </div>
+            <div class="stack">
+                <div class="empty-state" th:if="${#lists.isEmpty(suggestions)}">
+                    <p>No suggestions yet. Add more students to improve the match engine.</p>
+                </div>
+                <article class="person-card" th:each="student : ${suggestions}">
+                    <div>
+                        <h3 th:text="${student.fullName}">Name</h3>
+                        <p th:text="${student.university}">University</p>
+                        <p th:text="${student.course + ' - Year ' + student.yearOfStudy}">Course</p>
+                    </div>
+                    <a th:href="@{/inbox(peerId=${student.id})}" class="button button-secondary">Message</a>
+                </article>
+            </div>
+        </article>
+
+        <article class="card">
+            <div class="section-heading">
+                <h2>Recent inbox</h2>
+                <a th:href="@{/inbox}">Open inbox</a>
+            </div>
+            <div class="stack">
+                <div class="empty-state" th:if="${#lists.isEmpty(inboxPreview)}">
+                    <p>No messages yet.</p>
+                </div>
+                <article class="message-snippet" th:each="message : ${inboxPreview}">
+                    <strong th:text="${message.senderName}">Sender</strong>
+                    <p th:text="${message.body}">Body</p>
+                </article>
+            </div>
+        </article>
+    </section>
+
+    <section class="content-grid">
+        <article class="card">
+            <div class="section-heading">
+                <h2>Campus groups</h2>
+                <a th:href="@{/groups}">Browse groups</a>
+            </div>
+            <div class="stack">
+                <div class="empty-state" th:if="${#lists.isEmpty(groupsPreview)}">
+                    <p>No groups yet.</p>
+                </div>
+                <article class="community-card" th:each="group : ${groupsPreview}">
+                    <div>
+                        <h3 th:text="${group.name}">Group</h3>
+                        <p th:text="${group.university}">University</p>
+                        <p th:text="${group.description}">Description</p>
+                    </div>
+                    <div class="meta-row">
+                        <span th:text="${group.memberCount} + ' members'">0 members</span>
+                        <span th:text="${group.joined ? 'Joined' : 'Open'}">Open</span>
+                    </div>
+                    <a th:href="@{/groups}" class="button button-secondary">Open groups</a>
+                </article>
+            </div>
+        </article>
+
+        <article class="card">
+            <div class="section-heading">
+                <h2>Campus events</h2>
+                <a th:href="@{/events}">Browse events</a>
+            </div>
+            <div class="stack">
+                <div class="empty-state" th:if="${#lists.isEmpty(eventsPreview)}">
+                    <p>No events yet.</p>
+                </div>
+                <article class="community-card" th:each="event : ${eventsPreview}">
+                    <div>
+                        <h3 th:text="${event.title}">Event</h3>
+                        <p th:text="${event.university}">University</p>
+                        <p th:text="${event.location}">Location</p>
+                        <p th:text="${event.description}">Description</p>
+                    </div>
+                    <div class="meta-row">
+                        <span th:text="${event.attendeeCount} + ' attending'">0 attending</span>
+                        <span th:text="${event.attending ? 'Going' : 'Open'}">Open</span>
+                    </div>
+                    <a th:href="@{/events}" class="button button-secondary">Open events</a>
+                </article>
+            </div>
+        </article>
+    </section>
+</main>
+</body>
+</html>

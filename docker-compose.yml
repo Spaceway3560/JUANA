@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: juana-postgres
+    environment:
+      POSTGRES_DB: juana
+      POSTGRES_USER: juana
+      POSTGRES_PASSWORD: juana
+    ports:
+      - "5432:5432"
+    volumes:
+      - juana_pgdata:/var/lib/postgresql/data
+
+volumes:
+  juana_pgdata:

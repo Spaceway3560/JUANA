@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - JUANA</title>
+    <link rel="icon" th:href="@{/favicon.png}" type="image/png">
+    <link rel="stylesheet" th:href="@{/css/styles-modern.css}">
+    <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body>
+<div class="page-bg"></div>
+<main class="site-shell narrow">
+    <header class="topbar">
+        <a th:href="@{/}" class="brand-lockup" aria-label="JUANA home">
+            <img th:src="@{/images/juana-logo.png}" alt="JUANA" class="brand-logo">
+            <div class="brand-copy">
+                <p class="brand-subtitle">Welcome back</p>
+            </div>
+        </a>
+        <nav class="nav-links nav-tabs">
+            <a th:href="@{/}" class="nav-tab">Home</a>
+            <a th:href="@{/register}" class="nav-tab nav-pill nav-pill-accent">Join now</a>
+        </nav>
+    </header>
+
+    <section class="auth-grid">
+        <article class="card info-card">
+            <span class="eyebrow">Continue the conversation</span>
+            <h1>Sign in to find matches and check your inbox.</h1>
+            <p>Use the email you registered with to get back into your network.</p>
+        </article>
+
+        <form class="card form-card" th:action="@{/login}" method="post">
+            <div class="flash flash-error" th:if="${error}" th:text="${error}"></div>
+            <label>Email<input type="email" name="email" required></label>
+            <label>Password<input type="password" name="password" required></label>
+            <button class="button button-primary button-block" type="submit">Sign in</button>
+            <p class="form-footnote">Need an account? <a th:href="@{/register}">Register</a></p>
+        </form>
+    </section>
+</main>
+</body>
+</html>

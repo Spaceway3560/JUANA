@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JUANA - Kenyan Student Network</title>
+    <link rel="icon" th:href="@{/favicon.png}" type="image/png">
+    <link rel="stylesheet" th:href="@{/css/styles-modern.css}">
+    <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body class="home-page">
+<div class="page-bg"></div>
+<main class="site-shell">
+    <header class="topbar">
+        <a th:href="@{/}" class="brand-lockup" aria-label="JUANA home">
+            <img th:src="@{/images/juana-logo.png}" alt="JUANA" class="brand-logo">
+            <div class="brand-copy">
+                <p class="brand-subtitle">Student network for Kenyan universities</p>
+            </div>
+        </a>
+        <nav class="nav-links nav-tabs">
+            <a href="#explore" class="nav-tab">Explore</a>
+            <a href="#how-it-works" class="nav-tab">How it works</a>
+            <a th:href="@{/login}" class="nav-tab nav-pill">Login</a>
+            <a th:href="@{/register}" class="nav-tab nav-pill nav-pill-accent">Join now</a>
+        </nav>
+    </header>
+
+    <section class="hero hero-split">
+        <div class="hero-copy">
+            <span class="eyebrow">Connect across campuses</span>
+            <h1>Meet students from other universities in one focused space.</h1>
+            <p class="lead">
+                JUANA helps students in Kenya discover peers by university, course, and interests,
+                then chat, collaborate, and build real campus-to-campus connections.
+            </p>
+            <div class="hero-actions">
+                <a th:href="@{/register}" class="button button-primary">Create your profile</a>
+                <a th:href="@{/login}" class="button button-secondary">Sign in</a>
+            </div>
+            <div class="hero-metrics">
+                <article>
+                    <strong th:text="${totalStudents}">0</strong>
+                    <span>Students onboarded</span>
+                </article>
+                <article>
+                    <strong th:text="${totalUniversities}">0</strong>
+                    <span>Universities connected</span>
+                </article>
+                <article>
+                    <strong th:text="${totalGroups}">0</strong>
+                    <span>Student groups</span>
+                </article>
+                <article>
+                    <strong th:text="${totalEvents}">0</strong>
+                    <span>Live events</span>
+                </article>
+            </div>
+        </div>
+        <aside class="hero-panel">
+            <div class="panel-card hero-media">
+                <p class="panel-kicker">Campus motion</p>
+                <img th:src="@{/images/juana-motion.svg}" alt="Animated campus connection loop" class="hero-motion">
+                <p class="section-subtitle">A looping visual of students, profiles, and group connections moving through the network.</p>
+            </div>
+            <div class="panel-card hero-spotlight">
+                <img th:src="@{/images/juana-logo.png}" alt="JUANA logo" class="brand-logo brand-logo-large">
+                <p class="panel-kicker">Brand identity</p>
+                <p class="lead">A student network designed around connection, participation, and belonging.</p>
+                <div class="pill-row">
+                    <span class="tag">Profiles</span>
+                    <span class="tag">Groups</span>
+                    <span class="tag">Events</span>
+                    <span class="tag">Messages</span>
+                </div>
+            </div>
+            <div id="how-it-works" class="panel-card">
+                <p class="panel-kicker">How it works</p>
+                <ol class="steps">
+                    <li>Create a student profile with interests.</li>
+                    <li>Discover students from other universities.</li>
+                    <li>Send direct messages and build groups.</li>
+                </ol>
+            </div>
+            <div class="panel-card panel-card-soft">
+                <p class="panel-kicker">Start here</p>
+                <div class="stack">
+                    <a th:href="@{/register}" class="mini-link">Create your profile</a>
+                    <a th:href="@{/students}" class="mini-link">Browse students</a>
+                    <a th:href="@{/groups}" class="mini-link">Explore groups</a>
+                </div>
+            </div>
+        </aside>
+    </section>
+
+    <section id="explore" class="home-section">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">Quick access</span>
+                <h2>Get to the useful parts fast.</h2>
+                <p class="section-subtitle">Large click targets make it easier to move through the app without hunting for links.</p>
+            </div>
+            <a th:href="@{/register}" class="button button-secondary">Start now</a>
+        </div>
+        <div class="action-grid">
+            <a th:href="@{/register}" class="action-card">
+                <span class="action-kicker">Step 1</span>
+                <strong>Create profile</strong>
+                <p>Add your university, course, year, and interests.</p>
+            </a>
+            <a th:href="@{/login}" class="action-card">
+                <span class="action-kicker">Welcome back</span>
+                <strong>Sign in</strong>
+                <p>Pick up messages, matches, and notifications where you left off.</p>
+            </a>
+            <a th:href="@{/students}" class="action-card">
+                <span class="action-kicker">Discover</span>
+                <strong>Browse students</strong>
+                <p>Find people by university, course, year, or shared interests.</p>
+            </a>
+            <a th:href="@{/matches}" class="action-card">
+                <span class="action-kicker">Suggested</span>
+                <strong>See matches</strong>
+                <p>Jump straight to students who look like a strong fit.</p>
+            </a>
+        </div>
+    </section>
+
+    <section id="features" class="home-section">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">The app</span>
+                <h2>Organized around the spaces students actually use.</h2>
+                <p class="section-subtitle">Each card below opens a main area of the product.</p>
+            </div>
+        </div>
+        <div class="feature-grid home-feature-grid">
+            <a th:href="@{/register}" class="card card-link">
+                <h3>Profiles</h3>
+                <p>Show your university, course, year of study, bio, and interests in one place.</p>
+                <span class="card-link-foot">Open profile setup &rarr;</span>
+            </a>
+            <a th:href="@{/students}" class="card card-link">
+                <h3>Discovery</h3>
+                <p>Search students by name, university, course, or interest to find people fast.</p>
+                <span class="card-link-foot">Open student search &rarr;</span>
+            </a>
+            <a th:href="@{/matches}" class="card card-link">
+                <h3>Matches</h3>
+                <p>Get suggested students based on shared interests and academic context.</p>
+                <span class="card-link-foot">View suggestions &rarr;</span>
+            </a>
+            <a th:href="@{/inbox}" class="card card-link">
+                <h3>Messages</h3>
+                <p>Send direct messages and keep conversations in one inbox.</p>
+                <span class="card-link-foot">Open inbox &rarr;</span>
+            </a>
+            <a th:href="@{/groups}" class="card card-link">
+                <h3>Groups</h3>
+                <p>Join or create campus communities for clubs, hackathons, and projects.</p>
+                <span class="card-link-foot">Browse groups &rarr;</span>
+            </a>
+            <a th:href="@{/events}" class="card card-link">
+                <h3>Events</h3>
+                <p>Find student events and mark the ones you want to attend.</p>
+                <span class="card-link-foot">See events &rarr;</span>
+            </a>
+        </div>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="signedInTabs(activeTab, notificationCount)" class="nav-links nav-tabs" aria-label="Primary">
+    <a th:href="@{/dashboard}" class="nav-tab" th:classappend="${activeTab == 'dashboard'} ? ' active' : ''">Home</a>
+    <a th:href="@{/students}" class="nav-tab" th:classappend="${activeTab == 'students'} ? ' active' : ''">Students</a>
+    <a th:href="@{/matches}" class="nav-tab" th:classappend="${activeTab == 'matches'} ? ' active' : ''">Matches</a>
+    <a th:href="@{/groups}" class="nav-tab" th:classappend="${activeTab == 'groups'} ? ' active' : ''">Groups</a>
+    <a th:href="@{/events}" class="nav-tab" th:classappend="${activeTab == 'events'} ? ' active' : ''">Events</a>
+    <a th:href="@{/inbox}" class="nav-tab" th:classappend="${activeTab == 'inbox'} ? ' active' : ''">Inbox</a>
+    <a th:href="@{/notifications}" class="nav-tab nav-link-inline" th:classappend="${activeTab == 'notifications'} ? ' active' : ''">
+        Notifications
+        <span class="nav-count" th:if="${notificationCount != null and notificationCount > 0}" th:text="${notificationCount}">0</span>
+    </a>
+    <a th:href="@{/profile}" class="nav-tab" th:classappend="${activeTab == 'profile'} ? ' active' : ''">Profile</a>
+    <form th:action="@{/logout}" method="post" class="inline-form">
+        <button type="submit" class="nav-pill nav-tab">Logout</button>
+    </form>
+</nav>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Groups - JUANA</title>
+    <link rel="icon" th:href="@{/favicon.png}" type="image/png">
+    <link rel="stylesheet" th:href="@{/css/styles-modern.css}">
+    <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body>
+<div class="page-bg"></div>
+<main class="site-shell">
+    <header class="topbar">
+        <a th:href="@{/}" class="brand-lockup" aria-label="JUANA home">
+            <img th:src="@{/images/juana-logo.png}" alt="JUANA" class="brand-logo">
+            <div class="brand-copy">
+                <p class="brand-subtitle" th:text="|Groups for ${currentStudent.fullName}|">Groups</p>
+            </div>
+        </a>
+        <nav th:replace="~{fragments/app-nav :: signedInTabs('groups', ${notificationCount})}"></nav>
+    </header>
+
+    <section class="two-col-grid">
+        <article class="card form-card">
+            <div>
+                <h1>Create group</h1>
+                <p class="section-subtitle">Build a small community around a university, club, or shared interest.</p>
+            </div>
+            <div class="flash flash-success" th:if="${success}" th:text="${success}"></div>
+            <div class="flash flash-error" th:if="${error}" th:text="${error}"></div>
+            <form class="form-card" th:action="@{/groups}" method="post">
+                <label>Group name<input type="text" name="name" required></label>
+                <label>University
+                    <select name="university" required>
+                        <option value="">Choose university</option>
+                        <option th:each="item : ${universities}" th:value="${item}" th:text="${item}"></option>
+                    </select>
+                </label>
+                <label>Description<textarea name="description" rows="5" placeholder="What is this group for?"></textarea></label>
+                <button class="button button-primary button-block" type="submit">Create group</button>
+            </form>
+        </article>
+
+        <article class="card search-card">
+            <div class="section-heading">
+                <div>
+                    <h1>Find groups</h1>
+                    <p class="section-subtitle" th:text="|${#lists.size(groups)} groups available|">0 groups</p>
+                </div>
+                <a th:href="@{/groups}" class="button button-secondary">Reset</a>
+            </div>
+            <form class="filter-grid" th:action="@{/groups}" method="get">
+                <label class="field-group">
+                    <span>Keyword</span>
+                    <input type="search" name="q" th:value="${query}" placeholder="Search group names or descriptions">
+                </label>
+                <label class="field-group">
+                    <span>University</span>
+                    <select name="university">
+                        <option value="">All universities</option>
+                        <option th:each="item : ${universities}" th:value="${item}" th:text="${item}" th:selected="${item == university}"></option>
+                    </select>
+                </label>
+                <div class="field-group" style="align-self:end;">
+                    <button class="button button-primary" type="submit">Filter</button>
+                </div>
+            </form>
+        </article>
+    </section>
+
+    <section class="community-grid" style="margin-top:1rem;">
+        <article class="card community-card" th:if="${#lists.isEmpty(groups)}">
+            <p>No groups yet. Create one to start a community.</p>
+        </article>
+        <article class="card community-card" th:each="group : ${groups}">
+            <div>
+                <h3 th:text="${group.name}">Group</h3>
+                <p class="muted" th:text="${group.university}">University</p>
+                <p th:text="${group.description}">Description</p>
+            </div>
+            <div class="meta-row">
+                <span th:text="${group.memberCount} + ' members'">0 members</span>
+                <span th:text="${group.joined ? 'Joined' : 'Open group'}">Open group</span>
+            </div>
+            <form th:if="${!group.joined}" th:action="@{/groups/{id}/join(id=${group.id})}" method="post">
+                <button type="submit" class="button button-secondary">Join group</button>
+            </form>
+        </article>
+    </section>
+</main>
+</body>
+</html>

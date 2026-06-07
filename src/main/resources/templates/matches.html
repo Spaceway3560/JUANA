@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matches - JUANA</title>
+    <link rel="icon" th:href="@{/favicon.png}" type="image/png">
+    <link rel="stylesheet" th:href="@{/css/styles-modern.css}">
+    <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body>
+<div class="page-bg"></div>
+<main class="site-shell">
+    <header class="topbar">
+        <a th:href="@{/}" class="brand-lockup" aria-label="JUANA home">
+            <img th:src="@{/images/juana-logo.png}" alt="JUANA" class="brand-logo">
+            <div class="brand-copy">
+                <p class="brand-subtitle" th:text="|Suggested for ${currentStudent.fullName}|">Matches</p>
+            </div>
+        </a>
+        <nav th:replace="~{fragments/app-nav :: signedInTabs('matches', ${notificationCount})}"></nav>
+    </header>
+
+    <section class="card search-card">
+        <div class="section-heading">
+            <h1>Match suggestions</h1>
+            <span th:text="|${#lists.size(matches)} recommended profiles|">0</span>
+        </div>
+        <p class="lead small">Students are ranked by shared interests, similar course paths, and whether they study at the same university.</p>
+    </section>
+
+    <section class="feature-grid list-grid">
+        <article class="card person-card person-card-full" th:if="${#lists.isEmpty(matches)}">
+            <p>No matches available yet.</p>
+        </article>
+        <article class="card person-card person-card-full" th:each="student : ${matches}">
+            <div>
+                <h3 th:text="${student.fullName}">Name</h3>
+                <p th:text="${student.university}">University</p>
+                <p th:text="${student.course + ' - Year ' + student.yearOfStudy}">Course</p>
+                <p th:text="${student.bio}">Bio</p>
+            </div>
+            <div class="tag-row">
+                <span class="tag" th:each="interest : ${student.interests}" th:text="${interest}">tag</span>
+            </div>
+            <a th:href="@{/inbox(peerId=${student.id})}" class="button button-secondary">Message</a>
+        </article>
+    </section>
+</main>
+</body>
+</html>

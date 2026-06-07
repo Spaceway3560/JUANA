@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students - JUANA</title>
+    <link rel="icon" th:href="@{/favicon.png}" type="image/png">
+    <link rel="stylesheet" th:href="@{/css/styles-modern.css}">
+    <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body>
+<div class="page-bg"></div>
+<main class="site-shell">
+    <header class="topbar">
+        <a th:href="@{/}" class="brand-lockup" aria-label="JUANA home">
+            <img th:src="@{/images/juana-logo.png}" alt="JUANA" class="brand-logo">
+            <div class="brand-copy">
+                <p class="brand-subtitle" th:text="|Logged in as ${currentStudent.fullName}|">Students</p>
+            </div>
+        </a>
+        <nav th:replace="~{fragments/app-nav :: signedInTabs('students', ${notificationCount})}"></nav>
+    </header>
+
+    <section class="card search-card">
+        <div class="section-heading">
+            <div>
+                <h1>Discover students</h1>
+                <p class="section-subtitle" th:text="|${#lists.size(students)} profiles found|">0 profiles</p>
+            </div>
+            <a th:href="@{/students}" class="button button-secondary">Reset filters</a>
+        </div>
+
+        <form class="community-grid" th:action="@{/students}" method="get">
+            <div class="filter-grid three-col">
+                <label class="field-group">
+                    <span>Keyword</span>
+                    <input type="search" name="q" placeholder="Search name, bio, or interest" th:value="${query}">
+                </label>
+                <label class="field-group">
+                    <span>University</span>
+                    <select name="university">
+                        <option value="">All universities</option>
+                        <option th:each="item : ${universities}" th:value="${item}" th:text="${item}" th:selected="${item == university}"></option>
+                    </select>
+                </label>
+                <label class="field-group">
+                    <span>Course</span>
+                    <select name="course">
+                        <option value="">All courses</option>
+                        <option th:each="item : ${courses}" th:value="${item}" th:text="${item}" th:selected="${item == course}"></option>
+                    </select>
+                </label>
+            </div>
+            <div class="filter-grid three-col">
+                <label class="field-group">
+                    <span>Year</span>
+                    <select name="yearOfStudy">
+                        <option value="">Any year</option>
+                        <option value="1" th:selected="${yearOfStudy == '1'}">1</option>
+                        <option value="2" th:selected="${yearOfStudy == '2'}">2</option>
+                        <option value="3" th:selected="${yearOfStudy == '3'}">3</option>
+                        <option value="4" th:selected="${yearOfStudy == '4'}">4</option>
+                        <option value="5" th:selected="${yearOfStudy == '5'}">5</option>
+                    </select>
+                </label>
+                <label class="field-group">
+                    <span>Interest</span>
+                    <input type="text" name="interest" placeholder="coding, design, startups" th:value="${interest}">
+                </label>
+                <div class="field-group" style="align-self:end;">
+                    <button class="button button-primary" type="submit">Apply filters</button>
+                </div>
+            </div>
+        </form>
+    </section>
+
+    <section class="feature-grid list-grid">
+        <article class="card person-card person-card-full" th:if="${#lists.isEmpty(students)}">
+            <p>No students match these filters.</p>
+        </article>
+        <article class="card person-card person-card-full" th:each="student : ${students}">
+            <div>
+                <h3 th:text="${student.fullName}">Name</h3>
+                <p class="muted" th:text="${student.email}">Email</p>
+                <p th:text="${student.university}">University</p>
+                <p th:text="${student.course + ' - Year ' + student.yearOfStudy}">Course</p>
+                <p th:text="${student.bio}">Bio</p>
+            </div>
+            <div class="tag-row">
+                <span class="tag" th:each="interest : ${student.interests}" th:text="${interest}">tag</span>
+            </div>
+            <a th:href="@{/inbox(peerId=${student.id})}" class="button button-secondary">Message</a>
+        </article>
+    </section>
+</main>
+</body>
+</html>

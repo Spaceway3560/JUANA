@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JUANA Design System Preview</title>
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="stylesheet" href="css/styles-modern.css">
+</head>
+<body class="preview-page">
+<div class="page-bg"></div>
+<main class="site-shell">
+    <header class="topbar" data-navbar>
+        <a href="#overview" class="brand-lockup" aria-label="Preview home">
+            <img src="images/juana-logo.png" alt="JUANA" class="brand-logo">
+            <div class="brand-copy">
+                <p class="brand-subtitle">Styles Modern preview</p>
+            </div>
+        </a>
+        <nav class="nav-links nav-tabs" aria-label="Preview sections">
+            <a href="#overview" class="nav-tab">Overview</a>
+            <a href="#stats" class="nav-tab">Stats</a>
+            <a href="#cards" class="nav-tab">Cards</a>
+            <a href="#buttons" class="nav-tab">Buttons</a>
+            <a href="#loading" class="nav-tab">Loading</a>
+        </nav>
+    </header>
+
+    <section id="overview" class="hero hero-split">
+        <div class="hero-copy">
+            <span class="eyebrow">Live design system</span>
+            <h1>Glass, motion, shimmer, and interaction in one cohesive layer.</h1>
+            <p class="lead">
+                This preview keeps the existing tokens and class names intact while adding a sticky
+                navbar that reacts to scroll, a drifting gradient mesh background, spotlight cards,
+                animated counters, click bursts, and skeleton loading states.
+            </p>
+            <div class="hero-actions">
+                <a href="#cards" class="button button-primary">Inspect cards</a>
+                <button type="button" class="button button-secondary" data-replay-loading>Replay skeletons</button>
+                <button type="button" class="button button-secondary" data-burst>Test burst</button>
+            </div>
+            <p class="live-note">Scroll to activate the navbar. Hover cards to track the spotlight.</p>
+        </div>
+
+        <aside class="hero-panel">
+            <div class="panel-card hero-media">
+                <p class="panel-kicker">Mesh background</p>
+                <p class="lead">
+                    The body background now drifts through layered gradients instead of sitting flat.
+                </p>
+                <div class="pill-row">
+                    <span class="tag">Drifting</span>
+                    <span class="tag">Layered</span>
+                    <span class="tag">Glass</span>
+                    <span class="tag">Ambient</span>
+                </div>
+            </div>
+            <div class="panel-card hero-spotlight">
+                <p class="panel-kicker">Hero reveal</p>
+                <p class="lead">
+                    The headline uses a gradient shimmer reveal while preserving the current typography system.
+                </p>
+                <div class="stack">
+                    <a href="#stats" class="mini-link">Jump to counters</a>
+                    <a href="#loading" class="mini-link">Jump to loading states</a>
+                </div>
+            </div>
+        </aside>
+    </section>
+
+    <section id="stats" class="home-section">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">Animated counters</span>
+                <h2>Numbers animate when they enter view.</h2>
+                <p class="section-subtitle">IntersectionObserver starts each counter once it is visible.</p>
+            </div>
+            <a href="#buttons" class="button button-secondary">Try the buttons</a>
+        </div>
+        <div class="stat-grid">
+            <article class="stat-card">
+                <span>Design tokens</span>
+                <strong data-target="42" data-duration="1300">0</strong>
+            </article>
+            <article class="stat-card">
+                <span>Interactive cards</span>
+                <strong data-target="18" data-duration="1200">0</strong>
+            </article>
+            <article class="stat-card">
+                <span>Live effects</span>
+                <strong data-target="7" data-duration="1100">0</strong>
+            </article>
+            <article class="stat-card">
+                <span>Preview sections</span>
+                <strong data-target="5" data-duration="1400">0</strong>
+            </article>
+            <article class="stat-card">
+                <span>Scroll depth</span>
+                <strong data-target="100" data-suffix="%" data-duration="1500">0</strong>
+            </article>
+        </div>
+    </section>
+
+    <section id="cards" class="home-section">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">Card spotlight</span>
+                <h2>Move the pointer across the cards to move the glow.</h2>
+                <p class="section-subtitle">The spotlight follows the cursor without changing the existing card vocabulary.</p>
+            </div>
+        </div>
+        <div class="feature-grid home-feature-grid">
+            <article class="card card-link">
+                <h3>Profiles</h3>
+                <p>Keep the same card surface, but add a cursor-driven highlight that makes the surface feel responsive.</p>
+                <span class="card-link-foot">Interactive surface &rarr;</span>
+            </article>
+            <article class="card card-link">
+                <h3>Discovery</h3>
+                <p>The spotlight is subtle at rest and grows brighter where the cursor lands.</p>
+                <span class="card-link-foot">Follow the glow &rarr;</span>
+            </article>
+            <article class="card card-link">
+                <h3>Matches</h3>
+                <p>Depth comes from layered shadows, internal light, and the movement of the hover state.</p>
+                <span class="card-link-foot">See the lift &rarr;</span>
+            </article>
+            <article class="card card-link">
+                <h3>Messages</h3>
+                <p>The same spotlight logic works on compact cards, panels, and action surfaces.</p>
+                <span class="card-link-foot">Shared treatment &rarr;</span>
+            </article>
+            <article class="card card-link">
+                <h3>Groups</h3>
+                <p>All existing class names remain intact. This layer only adds motion and depth on top.</p>
+                <span class="card-link-foot">No rename required &rarr;</span>
+            </article>
+            <article class="card card-link">
+                <h3>Events</h3>
+                <p>The preview keeps the responsive breakpoints from the original system untouched.</p>
+                <span class="card-link-foot">Breakpoint safe &rarr;</span>
+            </article>
+        </div>
+    </section>
+
+    <section id="buttons" class="home-section">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">Button burst</span>
+                <h2>Each click triggers a ripple and a particle burst.</h2>
+                <p class="section-subtitle">Use the buttons below to test the interaction without leaving the preview.</p>
+            </div>
+        </div>
+        <div class="action-grid">
+            <button type="button" class="action-card">
+                <span class="action-kicker">Primary</span>
+                <strong>Launch ripple</strong>
+                <p>Shows the button surface animation and particle burst at the click point.</p>
+            </button>
+            <button type="button" class="action-card">
+                <span class="action-kicker">Secondary</span>
+                <strong>Replay loading</strong>
+                <p>Resets the skeleton state so the shimmer placeholders become visible again.</p>
+            </button>
+            <button type="button" class="action-card">
+                <span class="action-kicker">Motion</span>
+                <strong>Run particles</strong>
+                <p>Use this to test the quick burst on a larger surface instead of a small button.</p>
+            </button>
+            <button type="button" class="action-card">
+                <span class="action-kicker">Scroll</span>
+                <strong>Check navbar</strong>
+                <p>Scroll the page and watch the sticky glass navbar become more opaque.</p>
+            </button>
+        </div>
+    </section>
+
+    <section id="loading" class="home-section">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">Skeleton loading</span>
+                <h2>Loading states shimmer before the content appears.</h2>
+                <p class="section-subtitle">The demo starts in a loading state, then swaps to content, and can be replayed.</p>
+            </div>
+            <button type="button" class="button button-secondary" data-replay-loading>Replay loading</button>
+        </div>
+
+        <article class="card skeleton-demo is-loading" data-skeleton-demo aria-busy="true">
+            <div class="skeleton-state">
+                <div class="skeleton skeleton-line lg" style="width: 36%;"></div>
+                <div class="skeleton skeleton-line" style="width: 78%;"></div>
+                <div class="skeleton skeleton-line" style="width: 62%;"></div>
+                <div class="skeleton-grid">
+                    <div class="skeleton-card">
+                        <div class="skeleton skeleton-avatar"></div>
+                        <div class="skeleton skeleton-line" style="width: 70%;"></div>
+                        <div class="skeleton skeleton-line" style="width: 92%;"></div>
+                        <div class="skeleton skeleton-line" style="width: 84%;"></div>
+                    </div>
+                    <div class="skeleton-card">
+                        <div class="skeleton skeleton-avatar"></div>
+                        <div class="skeleton skeleton-line" style="width: 52%;"></div>
+                        <div class="skeleton skeleton-line" style="width: 88%;"></div>
+                        <div class="skeleton skeleton-line" style="width: 64%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="loading-content">
+                <div class="section-heading" style="margin-bottom: 0;">
+                    <div>
+                        <h3>Loaded content</h3>
+                        <p class="section-subtitle">The skeleton fades out and the content becomes visible.</p>
+                    </div>
+                </div>
+                <p class="lead">
+                    This section demonstrates how the shimmer placeholders can stand in for cards,
+                    text rows, and avatars before the real content is ready.
+                </p>
+                <div class="feature-grid list-grid">
+                    <article class="panel-card">
+                        <p class="panel-kicker">Status</p>
+                        <p class="lead">Loading states are intentionally visual, not abstract. They look like the content they replace.</p>
+                    </article>
+                    <article class="panel-card panel-card-soft">
+                        <p class="panel-kicker">Control</p>
+                        <button type="button" class="button button-primary button-block" data-replay-loading>Replay shimmer</button>
+                    </article>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <section class="home-section">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">Extra depth</span>
+                <h2>Longer content keeps the sticky navbar test honest.</h2>
+                <p class="section-subtitle">This final block makes the scroll behavior obvious on desktop and mobile.</p>
+            </div>
+        </div>
+        <div class="feature-grid list-grid">
+            <article class="card">
+                <h3>Glass layers</h3>
+                <p>Panels stay readable while still feeling like they sit in the same lighting environment.</p>
+            </article>
+            <article class="card">
+                <h3>Responsive breakpoints</h3>
+                <p>The preview relies on the original 960px and 720px breakpoints, so the existing layout behavior stays intact.</p>
+            </article>
+        </div>
+    </section>
+</main>
+
+<script>
+(() => {
+    const navbar = document.querySelector("[data-navbar]");
+    const scrollHandler = () => {
+        if (!navbar) {
+            return;
+        }
+
+        navbar.classList.toggle("is-scrolled", window.scrollY > 24);
+    };
+
+    scrollHandler();
+    window.addEventListener("scroll", scrollHandler, { passive: true });
+
+    const spotlightTargets = document.querySelectorAll(".card, .panel-card, .stat-card, .summary-card, .action-card");
+    spotlightTargets.forEach((target) => {
+        target.addEventListener("pointermove", (event) => {
+            const rect = target.getBoundingClientRect();
+            const x = Math.max(0, Math.min(100, ((event.clientX - rect.left) / rect.width) * 100));
+            const y = Math.max(0, Math.min(100, ((event.clientY - rect.top) / rect.height) * 100));
+
+            target.style.setProperty("--spot-x", `${x}%`);
+            target.style.setProperty("--spot-y", `${y}%`);
+        });
+
+        target.addEventListener("pointerleave", () => {
+            target.style.setProperty("--spot-x", "50%");
+            target.style.setProperty("--spot-y", "50%");
+        });
+    });
+
+    const formatNumber = (value) => new Intl.NumberFormat("en-US").format(value);
+    const counters = document.querySelectorAll("[data-target]");
+
+    const animateCounter = (el) => {
+        const target = Number(el.dataset.target || 0);
+        const suffix = el.dataset.suffix || "";
+        const prefix = el.dataset.prefix || "";
+        const duration = Number(el.dataset.duration || 1400);
+        const start = performance.now();
+
+        const step = (now) => {
+            const progress = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const value = Math.round(target * eased);
+            el.textContent = `${prefix}${formatNumber(value)}${suffix}`;
+
+            if (progress < 1) {
+                requestAnimationFrame(step);
+            }
+        };
+
+        requestAnimationFrame(step);
+    };
+
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting || entry.target.dataset.counted === "true") {
+                    return;
+                }
+
+                entry.target.dataset.counted = "true";
+                animateCounter(entry.target);
+            });
+        }, { threshold: 0.55 });
+
+        counters.forEach((el) => observer.observe(el));
+    } else {
+        counters.forEach(animateCounter);
+    }
+
+    const spawnBurst = (button, event) => {
+        const rect = button.getBoundingClientRect();
+        const clientX = event.clientX || rect.left + rect.width / 2;
+        const clientY = event.clientY || rect.top + rect.height / 2;
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+
+        const ripple = document.createElement("span");
+        ripple.className = "button-ripple";
+        const rippleSize = Math.max(rect.width, rect.height) * 1.1;
+        ripple.style.left = `${x}px`;
+        ripple.style.top = `${y}px`;
+        ripple.style.width = `${rippleSize}px`;
+        ripple.style.height = `${rippleSize}px`;
+        button.appendChild(ripple);
+        ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+
+        const particles = 8;
+        for (let index = 0; index < particles; index += 1) {
+            const particle = document.createElement("span");
+            particle.className = "button-particle";
+            const angle = (Math.PI * 2 * index) / particles;
+            const distance = 24 + Math.random() * 18;
+            const dx = Math.cos(angle) * distance;
+            const dy = Math.sin(angle) * distance;
+            const rot = `${Math.round((Math.random() - 0.5) * 240)}deg`;
+
+            particle.style.setProperty("--x", `${x}px`);
+            particle.style.setProperty("--y", `${y}px`);
+            particle.style.setProperty("--dx", `${dx}px`);
+            particle.style.setProperty("--dy", `${dy}px`);
+            particle.style.setProperty("--rot", rot);
+            particle.style.color = index % 2 === 0 ? "var(--rose)" : "var(--violet)";
+            button.appendChild(particle);
+            particle.addEventListener("animationend", () => particle.remove(), { once: true });
+        }
+    };
+
+    document.querySelectorAll(".button, .action-card").forEach((button) => {
+        button.addEventListener("click", (event) => {
+            spawnBurst(button, event);
+        });
+    });
+
+    const skeletonDemo = document.querySelector("[data-skeleton-demo]");
+    const replayButtons = document.querySelectorAll("[data-replay-loading]");
+    let loadingTimer = null;
+
+    const replaySkeleton = () => {
+        if (!skeletonDemo) {
+            return;
+        }
+
+        skeletonDemo.classList.add("is-loading");
+        skeletonDemo.setAttribute("aria-busy", "true");
+
+        if (loadingTimer) {
+            clearTimeout(loadingTimer);
+        }
+
+        loadingTimer = window.setTimeout(() => {
+            skeletonDemo.classList.remove("is-loading");
+            skeletonDemo.setAttribute("aria-busy", "false");
+        }, 1600);
+    };
+
+    if (skeletonDemo) {
+        window.setTimeout(replaySkeleton, 600);
+    }
+
+    replayButtons.forEach((button) => {
+        button.addEventListener("click", replaySkeleton);
+    });
+})();
+</script>
+</body>
+</html>
